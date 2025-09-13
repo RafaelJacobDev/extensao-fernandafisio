@@ -1,0 +1,327 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+/* --- NOVA PALETA DE CORES - GIRAFA MASCOTE ---
+*/
+:root {
+    /* Cores principais da paleta */
+    --amarelo-vibrante: #FBBF24; /* Cor principal da girafa e destaques */
+    --tom-terroso: #D2B48C;      /* Manchas da girafa, fundos suaves */
+    --verde-agua: #52C3B9;       /* Botões, links, elementos de ação (bem-estar) */
+    --verde-agua-hover: #43A59C; /* Efeito hover para os botões */
+    --rosa-coral: #FB7185;       /* Detalhes, notificações ou destaques secundários */
+    
+    /* Cores de base e texto */
+    --fundo-pagina: #FEFBF6;     /* Um branco levemente amarelado, bem suave */
+    --fundo-container: #FFFFFF;  /* Branco puro para os cards principais */
+    --texto-principal: #3D2C2A;  /* Um marrom escuro para boa legibilidade */
+    --texto-secundario: #A6918A; /* Um tom terroso mais claro para detalhes */
+    --borda-suave: #EAE3DD;      /* Cor para bordas e divisórias */
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    color: var(--texto-principal);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    font-size: 16px;
+
+    /* --- FUNDO COM GRADIENTE E GIRAFA --- */
+    background-color: var(--fundo-pagina); /* Cor de base caso algo falhe */
+    
+    /* Múltiplos fundos: o primeiro fica por cima */
+    background-image: 
+        url('../img/mascote.png'), /* 1. Imagem da girafa (camada de cima) */
+        linear-gradient(to bottom, #FDE68A, rgba(254, 251, 246, 0)); /* 2. Gradiente (camada de baixo) */
+    
+    background-repeat: 
+        no-repeat, /* Para a girafa */
+        no-repeat; /* Para o gradiente */
+    
+    background-position: 
+        left 0vw bottom 5vh, /* Posição da girafa */
+        top left; /* Posição do gradiente */
+        
+    background-size: 
+        250px, /* Tamanho da girafa */
+        100% 50%; /* Tamanho do gradiente: 100% de largura e 50% de altura */
+        
+    background-attachment: 
+        fixed, /* Girafa fica fixa */
+        fixed; /* Gradiente fica fixo */
+}
+
+.container {
+    width: 100%;
+    max-width: 1000px;
+    background-color: var(--fundo-container);
+    border-radius: 1.5rem;
+    padding: 2rem;
+    display: flex;
+    gap: 2rem;
+    border: 1px solid var(--borda-suave);
+    box-shadow: 0 10px 40px rgba(166, 145, 138, 0.15); /* Sombra suave com tom terroso */
+}
+
+/* --- Seção de Reuniões (Esquerda) --- */
+.meetings-section {
+    flex: 3;
+}
+
+.meetings-section h2 {
+    font-size: 1.25rem;
+    font-weight: 600;
+    margin-bottom: 1.5rem;
+    color: var(--texto-principal);
+}
+
+.meetings-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+.meeting-item {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding-bottom: 1rem;
+    border-bottom: 1px solid var(--borda-suave);
+}
+.meetings-list li:last-child {
+    border-bottom: none; /* Remove a borda do último item */
+}
+
+.meeting-item img {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid var(--tom-terroso);
+}
+
+.meeting-details {
+    flex-grow: 1;
+}
+
+.person-name {
+    font-weight: 600;
+    color: var(--texto-principal);
+    margin-bottom: 0.25rem;
+}
+
+.info, .location {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.875rem;
+    color: var(--texto-secundario);
+}
+
+.location {
+    margin-left: auto;
+    padding-right: 1rem;
+}
+
+.info i, .location i {
+    font-size: 1rem;
+    color: var(--tom-terroso);
+}
+
+.more-options {
+    background: none;
+    border: none;
+    color: var(--texto-secundario);
+    cursor: pointer;
+    font-size: 1.25rem;
+}
+.more-options:hover {
+    color: var(--rosa-coral);
+}
+
+/* --- Seção do Calendário (Direita) --- */
+.calendar-section {
+    flex: 2;
+    background-color: var(--fundo-pagina);
+    padding: 1.5rem;
+    border-radius: 1rem;
+}
+
+.calendar-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1.5rem;
+    font-weight: 600;
+}
+
+.nav-arrow {
+    background: none;
+    border: none;
+    color: var(--texto-secundario);
+    cursor: pointer;
+    font-size: 1.25rem;
+}
+
+.calendar-grid {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 0.75rem;
+    text-align: center;
+}
+
+.calendar-grid span {
+    font-size: 0.875rem;
+    font-weight: 500;
+    padding: 0.5rem 0;
+}
+
+.calendar-grid span:nth-child(-n+7) {
+    color: var(--texto-secundario);
+    font-weight: 600;
+}
+
+.calendar-grid .other-month {
+    color: var(--borda-suave);
+}
+
+.calendar-grid .active {
+    background-color: var(--amarelo-vibrante);
+    color: var(--texto-principal);
+    font-weight: 700;
+    border-radius: 50%;
+}
+
+.add-event-btn {
+    width: 100%;
+    background-color: var(--verde-agua);
+    color: #FFF;
+    border: none;
+    padding: 0.875rem;
+    border-radius: 0.75rem;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    margin-top: 1.5rem;
+    transition: background-color 0.2s;
+}
+
+.add-event-btn:hover {
+    background-color: var(--verde-agua-hover);
+}
+
+/* --- Modal de Agendamento --- */
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(61, 44, 42, 0.7); /* Fundo semi-transparente com tom terroso */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.3s, visibility 0.3s;
+}
+
+.modal-overlay.show {
+    opacity: 1;
+    visibility: visible;
+}
+
+.modal-content {
+    background-color: var(--fundo-container);
+    padding: 2rem;
+    border-radius: 1rem;
+    width: 90%;
+    max-width: 500px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+}
+
+#scheduleForm h2 {
+    margin-bottom: 1.5rem;
+    text-align: center;
+}
+
+.form-group {
+    margin-bottom: 1rem;
+    display: flex;
+    flex-direction: column;
+}
+
+.form-group label {
+    margin-bottom: 0.5rem;
+    font-size: 0.875rem;
+    color: var(--texto-secundario);
+    font-weight: 500;
+}
+
+.form-group input {
+    background-color: var(--fundo-pagina);
+    border: 1px solid var(--borda-suave);
+    border-radius: 0.5rem;
+    padding: 0.75rem;
+    color: var(--texto-principal);
+    font-size: 1rem;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.form-group input:focus {
+    outline: none;
+    border-color: var(--verde-agua);
+    box-shadow: 0 0 0 3px rgba(82, 195, 185, 0.3);
+}
+
+.form-row {
+    display: flex;
+    gap: 1rem;
+}
+
+.form-row .form-group {
+    flex: 1;
+}
+
+.form-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 1rem;
+    margin-top: 2rem;
+}
+
+.form-actions button {
+    border: none;
+    padding: 0.75rem 1.5rem;
+    border-radius: 0.5rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s, color 0.2s;
+}
+
+.btn-cancel {
+    background-color: transparent;
+    color: var(--texto-secundario);
+}
+
+.btn-cancel:hover {
+    background-color: var(--borda-suave);
+    color: var(--texto-principal);
+}
+
+.btn-submit {
+    background-color: var(--verde-agua);
+    color: #FFF;
+}
+
+.btn-submit:hover {
+    background-color: var(--verde-agua-hover);
+}
